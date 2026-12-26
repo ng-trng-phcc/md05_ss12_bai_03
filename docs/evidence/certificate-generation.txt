@@ -1,0 +1,3 @@
+certificates/lab/server/server.crt: OK
+Certificate will not expire
+Certificate will not expire

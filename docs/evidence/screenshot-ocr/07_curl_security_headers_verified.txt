@@ -1,0 +1,28 @@
+RIKKEI DEVOPS | MODULE 05 / SESSION 12 / EXERCISE 03
+Nginx HTTP Security Headers | isolated local HTTPS laboratory
+
+LIVE MANDATORY curl -I / validated CA chain + hostname / no -k
+$ curl --noproxy \* -sS -I --max-time 8 --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 htt
+ps://secure.example. test:18493/
+
+HTTP/1.1 200 OK
+
+Server: nginx/1.30.9
+
+Date: Sat, 26 Dec 2026 21:02:15 GMT
+
+Content-Type: text/html; charset=utf-8
+
+Content-Length: 154
+
+Connection: keep-alive
+
+X-Upstream-App: rikkei-ss12-bai03-backend
+
+X-Frame-Options: SAMEORIGIN
+
+X-Content-Type-Options: nosniff
+
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+we on git main +75 |24 JC eee a Vv at 04:02:16 ©

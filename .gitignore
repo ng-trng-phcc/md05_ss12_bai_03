@@ -1,0 +1,11 @@
+certificates/
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+.tmp/
+__pycache__/
+target/
+node_modules/

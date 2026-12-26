@@ -1,0 +1,49 @@
+LIVE CONTROLLED UPSTREAM ERROR RESPONSES (404 and 500 are intentional)
+$ curl --noproxy \* -sS -I --max-time 8 --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 htt
+ps://secure.example. test: 18493/verification/not-found
+
+HTTP/1.1 404 Not Found
+
+Server: nginx/1.30.9
+
+Date: Sat, 26 Dec 2026 21:02:19 GMT
+
+Content-Type: application/json; charset=utf-8
+
+Content-Length: 33
+
+Connection: keep-alive
+
+X-Upstream-App: rikkei-ss12-bai03-backend
+
+X-Frame-Options: SAMEORIGIN
+
+X-Content-Type-Options: nosniff
+
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+$ curl --noproxy \* -sS -I --max-time 8 --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 htt
+ps://secure.example. test: 18493/verification/error
+
+HTTP/1.1 500 Internal Server Error
+
+Server: nginx/1.30.9
+
+Date: Sat, 26 Dec 2026 21:02:19 GMT
+
+Content-Type: application/json; charset=utf-8
+
+Content-Length: 41
+
+Connection: keep-alive
+
+X-Upstream-App: rikkei-ss12-bai03-backend
+
+X-Frame-Options: SAMEORIGIN
+
+X-Content-Type-Options: nosniff
+
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+we on git main +75 |26 Je a Vv at 04:02:19 ©
+

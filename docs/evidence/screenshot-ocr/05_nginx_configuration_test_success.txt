@@ -1,0 +1,22 @@
+RIKKEI DEVOPS | MODULE 05 / SESSION 12 / EXERCISE 03
+Nginx HTTP Security Headers | isolated local HTTPS laboratory
+
+LIVE SYNTAX VALIDATION (exit status is checked)
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx nginx -v
+nginx version: nginx/1.30.9
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+ACTUAL LOADED SECURITY DIRECTIVES from nginx -T:
+server_name secure.example.test;
+server_name secure.example.test;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+# Controlled Nginx-generated error; inherits all server add_header directives.
+proxy_pass http://localhost: 8080;
+proxy_hide_header X-Frame-Options;
+proxy_hide_header X-Content-Type-Options;
+proxy_hide_header Strict-Transport-Security;
+
+we on git main +75 |20 Cee a ea Vv at 04:02:09 ©

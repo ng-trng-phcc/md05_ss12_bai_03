@@ -1,0 +1,22 @@
+RIKKEI DEVOPS | MODULE 05 / SESSION 12 / EXERCISE 03
+Nginx HTTP Security Headers | isolated local HTTPS laboratory
+
+ORIGINAL COURSEWORK REFERENCE (not deployed to public infrastructure)
+$ cat docs/legacy/app.conf
+server {
+
+listen 443 ssl;
+
+server_name secure. example -com;
+
+ssl_certificate /etc/nginx/ssl/server.crt;
+ssl_certificate_key /etc/nginx/ssl/server.key;
+
+location / {
+proxy_pass http://localhost: 8080;
+}
+}
+
+Missing explicit security headers; not proof of an exploitable application.
+
+we on git main +75 112 ee a Vv at 04:01:55 ©

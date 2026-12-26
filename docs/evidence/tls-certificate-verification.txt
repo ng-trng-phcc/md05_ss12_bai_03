@@ -1,0 +1,30 @@
+$ openssl s_client -connect 127.0.0.1:18493 -servername secure.example.test -verify_hostname secure.example.test -verify_return_error -CAfile certificates/lab/ca.crt -brief </dev/null
+Connecting to 127.0.0.1
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=secure.example.test
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Verified peername: secure.example.test
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE
+
+$ openssl verify -CAfile ... -purpose sslserver -verify_hostname secure.example.test ...
+certificates/lab/server/server.crt: OK
+
+subject=CN=secure.example.test
+issuer=O=Rikkei SS12 E03 Educational, CN=SS12 E03 Local CA
+notBefore=Dec 26 20:50:44 2026 GMT
+notAfter=Jan 25 20:50:44 2027 GMT
+X509v3 Basic Constraints: critical
+    CA:FALSE
+X509v3 Key Usage: critical
+    Digital Signature
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    DNS:secure.example.test
+
+handshake_exit=0

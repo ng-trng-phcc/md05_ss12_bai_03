@@ -1,0 +1,378 @@
+NHAT KY LENH THUC TE — Module 05 / Session 12 / Exercise 03
+2026-12-27, theo thu tu thuc hien. Khong phai shell history toan he thong.
+Ket qua preflight duoc tom tat an toan trong docs/evidence/preflight.md.
+Nguon duoc doc bang git show HEAD:path, khong copy working tree.
+
+01. Preflight va kiem tra nguon (da thuc hien tu thu muc home/DevOps-Lab):
+$ pwd
+$ cat /etc/os-release
+$ git --version
+$ gh --version
+$ gh auth status
+$ gh api user --jq .login
+$ docker context show
+$ docker version
+$ docker info
+$ docker compose version
+$ openssl version
+$ curl --version
+$ python3 --version
+$ free -h
+$ df -h /home/white_ember /tmp/opencode
+$ docker ps
+$ docker stats --no-stream
+$ ss -ltnp
+$ git -C md05_ss11_bai_03 status --short
+$ git -C md05_ss11_bai_03 log -1 --format='%H %cI %s'
+$ git -C md05_ss11_bai_03 ls-tree -r --name-only HEAD
+$ git -C md05_ss11_bai_04 status --short
+$ git -C md05_ss11_bai_04 log -1 --format='%H %cI %s'
+$ git -C md05_ss11_bai_04 ls-tree -r --name-only HEAD
+$ git -C md05_ss12_bai_01 status --short
+$ git -C md05_ss12_bai_01 log -1 --format='%H %cI %s'
+$ git -C md05_ss12_bai_01 ls-tree -r --name-only HEAD
+$ git -C md05_ss12_bai_02 status --short
+$ git -C md05_ss12_bai_02 log -1 --format='%H %cI %s'
+$ git -C md05_ss12_bai_02 ls-tree -r --name-only HEAD
+$ gh repo view ng-trng-phcc/md05_ss12_bai_03 --json name,visibility,isEmpty,url,defaultBranchRef
+$ docker context ls
+$ ls -l /run/user/1000/docker.sock
+$ systemctl --user status docker --no-pager
+$ export DOCKER_HOST=unix:///run/user/1000/docker.sock
+$ docker context show
+$ docker version
+$ docker info
+$ docker ps
+$ docker stats --no-stream
+$ docker image ls --digests
+$ docker image inspect nginx:1.30.9-alpine node:22-alpine node:22.22.0-alpine --format '{{.RepoTags}} {{json .RepoDigests}}'
+Ghi chu: tag node:22.22.0-alpine khong co san; dung digest node:22-alpine da tai.
+$ git -C md05_ss11_bai_03 show HEAD:docker-compose.yml
+$ git -C md05_ss11_bai_03 show HEAD:scripts/generate-lab-certificates.sh
+$ git -C md05_ss11_bai_03 show HEAD:scripts/verify-https.sh
+$ git -C md05_ss11_bai_03 show HEAD:nginx/lab/default.conf
+$ git -C md05_ss11_bai_04 show HEAD:scripts/run-verification.py
+$ git -C md05_ss12_bai_01 show HEAD:backend/server.mjs
+$ git -C md05_ss12_bai_01 show HEAD:docker-compose.yml
+$ git -C md05_ss12_bai_02 show HEAD:docs/source-provenance.md
+$ git -C md05_ss12_bai_02 show HEAD:scripts/capture-terminal-evidence.sh
+$ command -v kitty grim slurp hyprctl tesseract jq
+$ hyprctl version
+$ hyprctl monitors -j
+$ kitty --version
+$ kitten @ screenshot --help
+
+02. Chuan bi repository rieng, tao file bang cong cu patch:
+$ git init -b main /home/white_ember/DevOps-Lab/md05_ss12_bai_03
+$ git config user.name ng.trgg.phcc
+$ git config user.email phuockt04062005@gmail.com
+
+03. Tu day, orchestrator ghi dung cac lenh runtime; cac duong dan tam chi thuoc bai 03.
+
+04. Các bước thực tế đã chạy sau khi ghi log phần chuẩn bị:
+$ python3 scripts/test-header-validator.py
+$ bash scripts/verify-nginx-security.sh
+$ bash scripts/capture-terminal-evidence.sh
+$ export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
+$ bash scripts/cleanup-lab.sh
+$ git diff --check
+$ git add -A
+$ git diff --cached --check
+$ git diff --cached --name-only
+$ git commit -m '27-12-26 | md05_ss12_bài_03'
+$ git tag -a ss12-bai-03 -m 'Session 12 - Exercise 03 - Nginx HTTP Security Headers'
+$ gh repo create ng-trng-phcc/md05_ss12_bai_03 --public --source . --remote origin --push
+$ git push origin ss12-bai-03
+$ gh release create ss12-bai-03 --target main --title 'Session 12 - Exercise 03 - Nginx HTTP Security Headers' --notes-file /tmp/opencode/ss12-release-notes.md [31 audited assets]
+$ gh release view ss12-bai-03
+$ gh api repos/ng-trng-phcc/md05_ss12_bai_03/releases/tags/ss12-bai-03
+$ gh api repos/ng-trng-phcc/md05_ss12_bai_03/releases/tags/ss12-bai-03 --jq '.assets | length'
+$ git ls-remote origin refs/heads/main refs/tags/ss12-bai-03
+$ curl -fsSL https://github.com/ng-trng-phcc/md05_ss12_bai_03
+
+Native Ubuntu production reference (documented only, NOT executed):
+$ sudo nginx -t && sudo systemctl reload nginx
+$ curl -I https://secure.example.com/
+
+05. Kết thúc runtime và audit nhạy cảm đã thực hiện:
+$ export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
+$ bash scripts/cleanup-lab.sh
+$ docker compose -p rikkei-ss12-bai03 ps -aq
+$ docker network ls --filter label=com.docker.compose.project=rikkei-ss12-bai03 --format '{{.ID}} {{.Name}}'
+$ docker ps --format '{{.Names}}' | sort
+$ git diff --check
+$ git ls-files | grep -E '(^|/)(ca|server)\\.key$|\\.key$|\\.p12$|\\.pfx$|(^|/)\\.env$' || true
+$ grep -RIlE 'BEGIN (EC |RSA |OPENSSH )?PRIVATE KEY|gho_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+' --exclude-dir=.git --exclude='*.png' . || true
+
+06. GitHub publication commands executed after local audit:
+$ git add -A
+$ git diff --cached --check
+$ git diff --cached --name-only
+$ git commit -m '27-12-26 | md05_ss12_bài_03'
+$ git tag -a ss12-bai-03 -m 'Session 12 - Exercise 03 - Nginx HTTP Security Headers'
+$ gh repo create ng-trng-phcc/md05_ss12_bai_03 --public --source . --remote origin --push
+$ git push origin ss12-bai-03
+$ gh release create ss12-bai-03 --target main --title 'Session 12 - Exercise 03 - Nginx HTTP Security Headers' --notes-file /tmp/opencode/ss12-release-notes.md [31 audited assets]
+$ gh release view ss12-bai-03
+$ gh api repos/ng-trng-phcc/md05_ss12_bai_03/releases/tags/ss12-bai-03
+$ gh api repos/ng-trng-phcc/md05_ss12_bai_03/releases/tags/ss12-bai-03 --jq '.assets | length'
+$ git ls-remote origin refs/heads/main refs/tags/ss12-bai-03
+$ curl -fsSL https://github.com/ng-trng-phcc/md05_ss12_bai_03
+$ docker compose -p rikkei-ss12-bai03 ps -aq
+$ docker ps --format json
+$ bash scripts/generate-lab-certificates.sh
+$ docker compose -p rikkei-ss12-bai03 config -q
+$ docker compose -p rikkei-ss12-bai03 up -d --pull never
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-d7ppih8l/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-d7ppih8l/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-zic259t4/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-zic259t4/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-jj6qrf2_/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-jj6qrf2_/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-7l9oz4qu/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-7l9oz4qu/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-m0fggp3l/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-m0fggp3l/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-edbu2ow6/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-edbu2ow6/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-xw95itu8/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-xw95itu8/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-x6xdhg3b/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-x6xdhg3b/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-_el9qvoo/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-_el9qvoo/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-g5ug1s9l/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-g5ug1s9l/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-6g87zduu/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-6g87zduu/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-jll2cv7_/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-jll2cv7_/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-gpdpcdkc/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-gpdpcdkc/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-1jnsxmev/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-1jnsxmev/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-wykh4pc6/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-wykh4pc6/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-68ev28xv/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-68ev28xv/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-thjzg9lc/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-thjzg9lc/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vpz86bqf/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vpz86bqf/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5jbfc993/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5jbfc993/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-t2_xmty5/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-t2_xmty5/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-wkwezman/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-wkwezman/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4b2xw9pw/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4b2xw9pw/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vg3qrusc/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vg3qrusc/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-2nxbtmzq/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-2nxbtmzq/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ac0k4s3y/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ac0k4s3y/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-nw590bx2/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-nw590bx2/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-47q3w1l2/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-47q3w1l2/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-v_d_0414/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-v_d_0414/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-c2eifzf5/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-c2eifzf5/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-z0g7kqb8/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-z0g7kqb8/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-uumcvoav/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-uumcvoav/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-58on5wtm/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-58on5wtm/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-m0pr7wre/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-m0pr7wre/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-1zwlv9oq/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-1zwlv9oq/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4eibvbil/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4eibvbil/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4dayimi2/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4dayimi2/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-b0zznoam/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-b0zznoam/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3w2qtzjd/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3w2qtzjd/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5fdaajnv/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5fdaajnv/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dacoxsof/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dacoxsof/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-7sgm5c_b/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-7sgm5c_b/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-0ofr0r6x/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-0ofr0r6x/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5tnir2k6/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5tnir2k6/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4nku5wva/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4nku5wva/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3fz8mp0j/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3fz8mp0j/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-e9jxtrjr/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-e9jxtrjr/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-r4bt5u1z/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-r4bt5u1z/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-acjestwn/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-acjestwn/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-v_agc6yp/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-v_agc6yp/body https://secure.example.test:18493/health
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx nginx -t
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/
+$ docker compose -p rikkei-ss12-bai03 exec -T backend node --input-type=module -e 'const rows=[];for(const path of ['"'"'/'"'"', '"'"'/health'"'"', '"'"'/api/products'"'"', '"'"'/verification/not-found'"'"', '"'"'/verification/error'"'"']){const r=await fetch('"'"'http://127.0.0.1:8080'"'"'+path);rows.push({path,status:r.status,headers:[...r.headers]});}console.log(JSON.stringify(rows));'
+$ openssl x509 -in certificates/lab/server/server.crt -noout -subject -issuer -dates -ext subjectAltName,extendedKeyUsage,keyUsage,basicConstraints
+$ openssl verify -CAfile certificates/lab/ca.crt -purpose sslserver -verify_hostname secure.example.test certificates/lab/server/server.crt
+$ openssl s_client -connect 127.0.0.1:18493 -servername secure.example.test -verify_hostname secure.example.test -verify_return_error -CAfile certificates/lab/ca.crt -brief
+$ curl --noproxy '*' -sS --max-time 5 --cacert certificates/lab/ca.crt --resolve wrong.example.test:18493:127.0.0.1 https://wrong.example.test:18493/
+$ docker compose -p rikkei-ss12-bai03 ps -q nginx
+$ docker compose -p rikkei-ss12-bai03 ps -q backend
+$ docker inspect 84f0809ee1d33e41bebbaa69229070831015787a7c7ca7a20ac0e6085245dc92 1502c6607ffe5e26db9fc223e16be84c0a6fd85dd47f9112866bd175618e64c2
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx sh -c 'cat /var/run/nginx.pid; cat /proc/1/stat; cat /proc/uptime; ps -o pid,ppid,args'
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-n6ws6gu2/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-n6ws6gu2/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-73it78zp/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-73it78zp/body https://secure.example.test:18493/health
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx nginx -t
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dbsrxut_/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dbsrxut_/body https://secure.example.test:18493/health
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx nginx -T
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx sh -c 'nginx -t && nginx -s reload'
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-zcl_o00o/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-zcl_o00o/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-xztvfd5g/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-xztvfd5g/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-oyt_m614/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-oyt_m614/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-0whciyux/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-0whciyux/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-54sj9a15/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-54sj9a15/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-78p8_cdv/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-78p8_cdv/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-qa3yrzi6/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-qa3yrzi6/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-lpvq9kik/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-lpvq9kik/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-_vdyjdl2/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-_vdyjdl2/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-j_4lazly/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-j_4lazly/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-7lh8e3nw/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-7lh8e3nw/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-uvtqo5bd/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-uvtqo5bd/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-juxhyitk/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-juxhyitk/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-mqab5s5v/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-mqab5s5v/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vjdz_0y7/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vjdz_0y7/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-62baldqz/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-62baldqz/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-zlexfwpo/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-zlexfwpo/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-j3yyzwmk/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-j3yyzwmk/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dlq5ar6e/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dlq5ar6e/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ukka5gt_/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ukka5gt_/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-pvw0849t/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-pvw0849t/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-mwuhmb2h/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-mwuhmb2h/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-o5sqjjh3/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-o5sqjjh3/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3bzycr__/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3bzycr__/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-_1cgzwm_/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-_1cgzwm_/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-bu5qkujn/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-bu5qkujn/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-03_r4g1l/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-03_r4g1l/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-qnh5sdwp/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-qnh5sdwp/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-bkcxogy7/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-bkcxogy7/body https://secure.example.test:18493/health
+$ docker compose -p rikkei-ss12-bai03 ps -q nginx
+$ docker compose -p rikkei-ss12-bai03 ps -q backend
+$ docker inspect 84f0809ee1d33e41bebbaa69229070831015787a7c7ca7a20ac0e6085245dc92 1502c6607ffe5e26db9fc223e16be84c0a6fd85dd47f9112866bd175618e64c2
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx sh -c 'cat /var/run/nginx.pid; cat /proc/1/stat; cat /proc/uptime; ps -o pid,ppid,args'
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-utw958hg/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-utw958hg/body https://secure.example.test:18493/
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-c9bkoce1/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-c9bkoce1/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/api/products
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-f5945jq4/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-f5945jq4/body https://secure.example.test:18493/api/products
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/verification/not-found
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ehru71gm/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ehru71gm/body https://secure.example.test:18493/verification/not-found
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/verification/error
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ch2yk1_n/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ch2yk1_n/body https://secure.example.test:18493/verification/error
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/verification/nginx-error
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dx8_rujd/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dx8_rujd/body https://secure.example.test:18493/verification/nginx-error
+$ curl --noproxy '*' -sS -I --max-time 5 --resolve secure.example.test:18093:127.0.0.1 'http://secure.example.test:18093/health?source=header-lab&item=1'
+$ curl --noproxy '*' -fsS -L --max-redirs 2 --max-time 8 --cacert certificates/lab/ca.crt --resolve secure.example.test:18093:127.0.0.1 --resolve secure.example.test:18493:127.0.0.1 -o /dev/null -w '%{http_code} %{num_redirects}' 'http://secure.example.test:18093/health?source=header-lab&item=1'
+$ curl --noproxy '*' -sS -I --max-time 5 --resolve secure.example.test:18093:127.0.0.1 -H 'Host: untrusted.example.test' 'http://secure.example.test:18093/health?source=header-lab&item=1'
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx nginx -V
+$ docker compose -p rikkei-ss12-bai03 exec -T backend node --version
+$ docker compose -p rikkei-ss12-bai03 ps -q nginx
+$ docker inspect 84f0809ee1d33e41bebbaa69229070831015787a7c7ca7a20ac0e6085245dc92
+$ docker image inspect sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+$ docker compose -p rikkei-ss12-bai03 ps -q backend
+$ docker inspect 1502c6607ffe5e26db9fc223e16be84c0a6fd85dd47f9112866bd175618e64c2
+$ docker image inspect sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+$ openssl version
+$ curl --version
+$ docker compose version
+$ docker compose -p rikkei-ss12-bai03 ps -aq
+$ docker compose -p rikkei-ss12-bai03 ps -aq
+$ docker ps --format json
+$ bash scripts/generate-lab-certificates.sh
+$ docker compose -p rikkei-ss12-bai03 config -q
+$ docker compose -p rikkei-ss12-bai03 up -d --pull never
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-kqfojoc6/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-kqfojoc6/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-0c4exc4i/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-0c4exc4i/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4w7rqnnu/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4w7rqnnu/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3pg2i_f1/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3pg2i_f1/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5m1u1rml/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5m1u1rml/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-w9dm751z/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-w9dm751z/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dni7cflu/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dni7cflu/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-_r7zwtxi/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-_r7zwtxi/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-2ena9w1o/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-2ena9w1o/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-eepyj7e2/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-eepyj7e2/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-tl18jb9p/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-tl18jb9p/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-e0nyprhu/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-e0nyprhu/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-pr6g1b5e/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-pr6g1b5e/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-uhyrc0y0/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-uhyrc0y0/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-u0qrmkc0/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-u0qrmkc0/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-2lb3fkun/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-2lb3fkun/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-fta78j3y/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-fta78j3y/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vzrd997i/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vzrd997i/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-0z3r0swl/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-0z3r0swl/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-lqsdj107/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-lqsdj107/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-lzt65iu3/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-lzt65iu3/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-k4ljzimo/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-k4ljzimo/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ps7pme0e/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ps7pme0e/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-hzuylhfu/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-hzuylhfu/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5u12zov3/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5u12zov3/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-8a1yzdve/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-8a1yzdve/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3edm6v5v/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3edm6v5v/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3iqzafsr/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-3iqzafsr/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-fbhe6y9c/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-fbhe6y9c/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vztehijo/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vztehijo/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-g_xpfswo/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-g_xpfswo/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-6kxx1v7i/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-6kxx1v7i/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-c8a621m1/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-c8a621m1/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dq_5gyp8/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-dq_5gyp8/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-mmuppdwk/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-mmuppdwk/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ch1yfbt8/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ch1yfbt8/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-9l674f2o/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-9l674f2o/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-2hfqxyhj/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-2hfqxyhj/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-e6s108ra/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-e6s108ra/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-fhok4tvm/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-fhok4tvm/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ckwmqdof/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ckwmqdof/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-f1jipzgv/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-f1jipzgv/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-y0p6ieb2/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-y0p6ieb2/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-r0eb60fj/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-r0eb60fj/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-w5obecs8/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-w5obecs8/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-it39rk6b/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-it39rk6b/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-a_1rcvic/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-a_1rcvic/body https://secure.example.test:18493/health
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx nginx -t
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/
+$ docker compose -p rikkei-ss12-bai03 exec -T backend node --input-type=module -e 'const rows=[];for(const path of ['"'"'/'"'"', '"'"'/health'"'"', '"'"'/api/products'"'"', '"'"'/verification/not-found'"'"', '"'"'/verification/error'"'"']){const r=await fetch('"'"'http://127.0.0.1:8080'"'"'+path);rows.push({path,status:r.status,headers:[...r.headers]});}console.log(JSON.stringify(rows));'
+$ openssl x509 -in certificates/lab/server/server.crt -noout -subject -issuer -dates -ext subjectAltName,extendedKeyUsage,keyUsage,basicConstraints
+$ openssl verify -CAfile certificates/lab/ca.crt -purpose sslserver -verify_hostname secure.example.test certificates/lab/server/server.crt
+$ openssl s_client -connect 127.0.0.1:18493 -servername secure.example.test -verify_hostname secure.example.test -verify_return_error -CAfile certificates/lab/ca.crt -brief
+$ curl --noproxy '*' -sS --max-time 5 --cacert certificates/lab/ca.crt --resolve wrong.example.test:18493:127.0.0.1 https://wrong.example.test:18493/
+$ docker compose -p rikkei-ss12-bai03 ps -q nginx
+$ docker compose -p rikkei-ss12-bai03 ps -q backend
+$ docker inspect 15f43cb96ff1b3ea5727433b531e8f6bac9f7117f23e506e5c0e9509913c188a 01c72c6dccd662d416b5ddb2388197d39e2c0454b05fd6914caee8f5a1ceba9a
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx sh -c 'cat /var/run/nginx.pid; cat /proc/1/stat; cat /proc/uptime; ps -o pid,ppid,args'
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-j67w_e0g/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-j67w_e0g/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-igyo_rm_/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-igyo_rm_/body https://secure.example.test:18493/health
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx nginx -t
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ue88fvkq/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ue88fvkq/body https://secure.example.test:18493/health
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx nginx -T
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx sh -c 'nginx -t && nginx -s reload'
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-z4tbku4e/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-z4tbku4e/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-olx_cd6h/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-olx_cd6h/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-mfmhcxiw/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-mfmhcxiw/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vut09l3x/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-vut09l3x/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-n66ww_dm/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-n66ww_dm/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-u5920eoz/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-u5920eoz/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-t45gn0z5/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-t45gn0z5/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-por8ored/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-por8ored/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-id2f878k/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-id2f878k/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-1evbd8p1/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-1evbd8p1/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ypfsm1rb/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ypfsm1rb/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-gucmyjw0/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-gucmyjw0/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-6u397i_m/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-6u397i_m/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-r65qc9qu/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-r65qc9qu/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-i8l1bc8w/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-i8l1bc8w/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-sum304tw/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-sum304tw/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-o588q9j4/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-o588q9j4/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-jdnw7p8p/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-jdnw7p8p/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-l7ja52o8/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-l7ja52o8/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-oi4dt_v3/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-oi4dt_v3/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5qj024o3/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-5qj024o3/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-2wkxtlbj/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-2wkxtlbj/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-iv5gq8ov/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-iv5gq8ov/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-1o92t3bq/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-1o92t3bq/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-sxejn1rt/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-sxejn1rt/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4_fb5ub2/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-4_fb5ub2/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-hfnioym0/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-hfnioym0/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-palr3nyv/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-palr3nyv/body https://secure.example.test:18493/health
+$ docker compose -p rikkei-ss12-bai03 ps -q nginx
+$ docker compose -p rikkei-ss12-bai03 ps -q backend
+$ docker inspect 15f43cb96ff1b3ea5727433b531e8f6bac9f7117f23e506e5c0e9509913c188a 01c72c6dccd662d416b5ddb2388197d39e2c0454b05fd6914caee8f5a1ceba9a
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx sh -c 'cat /var/run/nginx.pid; cat /proc/1/stat; cat /proc/uptime; ps -o pid,ppid,args'
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ny3yzj1o/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-ny3yzj1o/body https://secure.example.test:18493/
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-6ja4bznf/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-6ja4bznf/body https://secure.example.test:18493/health
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/api/products
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-1di9qoiy/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-1di9qoiy/body https://secure.example.test:18493/api/products
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/verification/not-found
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-d8ad5l70/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-d8ad5l70/body https://secure.example.test:18493/verification/not-found
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/verification/error
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-brbe7djt/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-brbe7djt/body https://secure.example.test:18493/verification/error
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -I https://secure.example.test:18493/verification/nginx-error
+$ curl --noproxy '*' --connect-timeout 2 --max-time 8 -sS --cacert certificates/lab/ca.crt --resolve secure.example.test:18493:127.0.0.1 -D /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-8g9ev91e/headers -o /home/white_ember/DevOps-Lab/md05_ss12_bai_03/.tmp/headers-8g9ev91e/body https://secure.example.test:18493/verification/nginx-error
+$ curl --noproxy '*' -sS -I --max-time 5 --resolve secure.example.test:18093:127.0.0.1 'http://secure.example.test:18093/health?source=header-lab&item=1'
+$ curl --noproxy '*' -fsS -L --max-redirs 2 --max-time 8 --cacert certificates/lab/ca.crt --resolve secure.example.test:18093:127.0.0.1 --resolve secure.example.test:18493:127.0.0.1 -o /dev/null -w '%{http_code} %{num_redirects}' 'http://secure.example.test:18093/health?source=header-lab&item=1'
+$ curl --noproxy '*' -sS -I --max-time 5 --resolve secure.example.test:18093:127.0.0.1 -H 'Host: untrusted.example.test' 'http://secure.example.test:18093/health?source=header-lab&item=1'
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx nginx -V
+$ docker compose -p rikkei-ss12-bai03 exec -T backend node --version
+$ docker compose -p rikkei-ss12-bai03 ps -q nginx
+$ docker inspect 15f43cb96ff1b3ea5727433b531e8f6bac9f7117f23e506e5c0e9509913c188a
+$ docker image inspect sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+$ docker compose -p rikkei-ss12-bai03 ps -q backend
+$ docker inspect 01c72c6dccd662d416b5ddb2388197d39e2c0454b05fd6914caee8f5a1ceba9a
+$ docker image inspect sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+$ openssl version
+$ curl --version
+$ docker compose version

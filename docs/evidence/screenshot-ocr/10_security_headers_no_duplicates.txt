@@ -1,0 +1,23 @@
+RIKKEI DEVOPS | MODULE 05 / SESSION 12 / EXERCISE 03
+Nginx HTTP Security Headers | isolated local HTTPS laboratory
+
+RECORDED REAL RESPONSE OCCURRENCE COUNTS (case-insensitive parser)
+
+HEAD / X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+GET / X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+HEAD /health X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+GET /health X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+HEAD /api/products X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+GET /api/products X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+HEAD /verification/not-found X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+GET /verification/not-found X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+HEAD /verification/error X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+GET /verification/error X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+HEAD /verification/nginx-error X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+GET /verification/nginx-error X-Frame-Options=1, X-Content-Type-Options=1, Strict-Transport-Security=1
+
+Conflicting duplicate values: 0
+Extra header occurrences: 0
+verified: True
+
+we on git main +75 |30 eee eee aca Vv at 04:02:26 ©

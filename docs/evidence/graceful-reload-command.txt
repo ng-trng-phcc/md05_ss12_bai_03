@@ -1,0 +1,5 @@
+$ docker compose -p rikkei-ss12-bai03 exec -T nginx sh -c 'nginx -t && nginx -s reload'
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026/12/26 21:01:49 [notice] 35#35: signal process started
+exit_code=0

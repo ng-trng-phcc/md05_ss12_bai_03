@@ -1,0 +1,17 @@
+{
+  "X-Frame-Options": {
+    "values": [],
+    "occurrences": 0,
+    "verified": true
+  },
+  "X-Content-Type-Options": {
+    "values": [],
+    "occurrences": 0,
+    "verified": true
+  },
+  "Strict-Transport-Security": {
+    "values": [],
+    "occurrences": 0,
+    "verified": true
+  }
+}

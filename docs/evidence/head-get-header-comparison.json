@@ -1,0 +1,440 @@
+[
+  {
+    "path": "/",
+    "HEAD": {
+      "method": "HEAD",
+      "path": "/",
+      "expected_status": 200,
+      "status": 200,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "text/html; charset=utf-8",
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_verified": true,
+      "verified": true
+    },
+    "GET": {
+      "method": "GET",
+      "path": "/",
+      "expected_status": 200,
+      "status": 200,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "text/html; charset=utf-8",
+      "body_bytes": 154,
+      "body_sha256": "92f7fba2ceaf7a972b82311ad7f34452c8a3032d88d616cf89182857856823c3",
+      "body_verified": true,
+      "verified": true
+    },
+    "security_headers_equal": true,
+    "verified": true
+  },
+  {
+    "path": "/health",
+    "HEAD": {
+      "method": "HEAD",
+      "path": "/health",
+      "expected_status": 200,
+      "status": 200,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "application/json; charset=utf-8",
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_verified": true,
+      "verified": true
+    },
+    "GET": {
+      "method": "GET",
+      "path": "/health",
+      "expected_status": 200,
+      "status": 200,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "application/json; charset=utf-8",
+      "body_bytes": 62,
+      "body_sha256": "886ab12fc023a90762217db1d527d38786062c8b93e98e23e5e5a397638021bf",
+      "body_verified": true,
+      "verified": true
+    },
+    "security_headers_equal": true,
+    "verified": true
+  },
+  {
+    "path": "/api/products",
+    "HEAD": {
+      "method": "HEAD",
+      "path": "/api/products",
+      "expected_status": 200,
+      "status": 200,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "application/json; charset=utf-8",
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_verified": true,
+      "verified": true
+    },
+    "GET": {
+      "method": "GET",
+      "path": "/api/products",
+      "expected_status": 200,
+      "status": 200,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "application/json; charset=utf-8",
+      "body_bytes": 68,
+      "body_sha256": "51ccb979384c7e0563b3ad6d23398dcc1084ebbfa253353de80835e6f6333704",
+      "body_verified": true,
+      "verified": true
+    },
+    "security_headers_equal": true,
+    "verified": true
+  },
+  {
+    "path": "/verification/not-found",
+    "HEAD": {
+      "method": "HEAD",
+      "path": "/verification/not-found",
+      "expected_status": 404,
+      "status": 404,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "application/json; charset=utf-8",
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_verified": true,
+      "verified": true
+    },
+    "GET": {
+      "method": "GET",
+      "path": "/verification/not-found",
+      "expected_status": 404,
+      "status": 404,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "application/json; charset=utf-8",
+      "body_bytes": 33,
+      "body_sha256": "8bc9f1ba3a5f268902cd9ca88b7a7cb5fb7c5beb8c2dbc16510ecd48f21e9540",
+      "body_verified": true,
+      "verified": true
+    },
+    "security_headers_equal": true,
+    "verified": true
+  },
+  {
+    "path": "/verification/error",
+    "HEAD": {
+      "method": "HEAD",
+      "path": "/verification/error",
+      "expected_status": 500,
+      "status": 500,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "application/json; charset=utf-8",
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_verified": true,
+      "verified": true
+    },
+    "GET": {
+      "method": "GET",
+      "path": "/verification/error",
+      "expected_status": 500,
+      "status": 500,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "application/json; charset=utf-8",
+      "body_bytes": 41,
+      "body_sha256": "a2694a7bd8fcf2093f288b854591f178c7ce9cc83492791e9467e489dbcd5fd9",
+      "body_verified": true,
+      "verified": true
+    },
+    "security_headers_equal": true,
+    "verified": true
+  },
+  {
+    "path": "/verification/nginx-error",
+    "HEAD": {
+      "method": "HEAD",
+      "path": "/verification/nginx-error",
+      "expected_status": 403,
+      "status": 403,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "text/html",
+      "body_bytes": 0,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "body_verified": true,
+      "verified": true
+    },
+    "GET": {
+      "method": "GET",
+      "path": "/verification/nginx-error",
+      "expected_status": 403,
+      "status": 403,
+      "security_headers": {
+        "X-Frame-Options": {
+          "values": [
+            "SAMEORIGIN"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "X-Content-Type-Options": {
+          "values": [
+            "nosniff"
+          ],
+          "occurrences": 1,
+          "verified": true
+        },
+        "Strict-Transport-Security": {
+          "values": [
+            "max-age=31536000; includeSubDomains"
+          ],
+          "occurrences": 1,
+          "verified": true
+        }
+      },
+      "content_type": "text/html",
+      "body_bytes": 153,
+      "body_sha256": "206c2f0b4ecdda6c36ff9efabe0f84440f887763a7d8d52ad9554551a28a890a",
+      "body_verified": true,
+      "verified": true
+    },
+    "security_headers_equal": true,
+    "verified": true
+  }
+]

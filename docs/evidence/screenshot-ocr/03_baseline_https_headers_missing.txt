@@ -1,0 +1,28 @@
+Date: Sat, 26 Dec 2026 21:01:48 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 154
+
+Connection: keep-alive
+
+X-Upstream-App: rikkei-ss12-bai03-backend
+
+$ python3 scripts/verify-security-headers.py --baseline docs/evidence/baseline-https-headers.txt
+{
+"status": 200,
+"baseline_absence_verified": {
+"X-Frame-Options": {
+"values": [],
+"occurrences": 0,
+"verified": true
+},
+"X-Content-Type-Options": {
+"values": [],
+"occurrences": 0,
+"verified": true
+},
+"Strict-Transport-Security": {
+"values": [],
+"occurrences": 0,
+"verified": true
+
+on sitP main +75 !16 Man at 04:02:02 ©

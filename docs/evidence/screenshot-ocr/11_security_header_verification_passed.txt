@@ -1,0 +1,49 @@
+Nginx HTTP Security Headers | isolated local HTTPS laboratory
+
+GENUINE AUTOMATED VERIFICATION SUMMARY (stored output of run-Lab.py)
+$ cat docs/evidence/verification-summary.txt
+
+Baseline HTTPS connectivity: PASS
+
+Corrected Nginx configuration / nginx -t: PASS
+
+Graceful configuration reload: PASS
+
+Nginx master process unchanged: PASS
+
+TLS certificate chain and hostname validation: PASS
+
+Mismatched hostname rejected: PASS
+
+HEAD response verification (including raw body absence): PASS
+
+GET body and header verification: PASS
+
+HTTP 200 security headers: PASS
+
+HTTP 403 security headers: PASS
+
+HTTP 404 security headers: PASS
+
+HTTP 500 security headers: PASS
+
+No duplicate header occurrences or conflicting values: PASS
+HTTP-to-HTTPS 301 / path-query / fixed Host / follow 200: PASS
+Baseline required security headers: ABSENT (case-insensitive parsing)
+X-Frame-Options: SAMEORIGIN
+
+X-Content-Type-Options: nosniff
+
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Conflicting duplicate values: 0
+
+Security header delivery: VERIFIED.
+
+Browser enforcement: Explained through authoritative documentation.
+Independent browser enforcement tests: NOT EXECUTED.
+
+Overall mandatory verification: PASS
+
+we on git main +75 22
+
+Mae at 04:02:30 ©

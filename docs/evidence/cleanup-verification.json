@@ -1,0 +1,14 @@
+{
+  "assignment_containers_remaining": 0,
+  "assignment_networks_remaining": 0,
+  "unrelated_running_container_count_rechecked": 1,
+  "unrelated_container_checks": [
+    {
+      "same_container_exists": true,
+      "still_running": true
+    }
+  ],
+  "global_trust_store_changed": false,
+  "generated_certificates": "retained locally, ignored by Git; directories 0700 / private keys 0600",
+  "cleanup_verified": true
+}

@@ -1,0 +1,195 @@
+{
+  "before": {
+    "container_id": "15f43cb96ff1b3ea5727433b531e8f6bac9f7117f23e506e5c0e9509913c188a",
+    "container_started_at": "2026-12-26T21:01:37.347238283Z",
+    "host_master_pid": 342539,
+    "master_pid": 1,
+    "master_start_ticks": 3515270,
+    "master_start_utc_estimated": "2026-12-26T21:01:37.387586+00:00",
+    "workers": [
+      7
+    ],
+    "backend_container_id": "01c72c6dccd662d416b5ddb2388197d39e2c0454b05fd6914caee8f5a1ceba9a",
+    "backend_started_at": "2026-12-26T21:01:37.586423136Z",
+    "backend_host_pid": 342640
+  },
+  "after": {
+    "container_id": "15f43cb96ff1b3ea5727433b531e8f6bac9f7117f23e506e5c0e9509913c188a",
+    "container_started_at": "2026-12-26T21:01:37.347238283Z",
+    "host_master_pid": 342539,
+    "master_pid": 1,
+    "master_start_ticks": 3515270,
+    "master_start_utc_estimated": "2026-12-26T21:01:37.389695+00:00",
+    "workers": [
+      42
+    ],
+    "backend_container_id": "01c72c6dccd662d416b5ddb2388197d39e2c0454b05fd6914caee8f5a1ceba9a",
+    "backend_started_at": "2026-12-26T21:01:37.586423136Z",
+    "backend_host_pid": 342640
+  },
+  "reload_completed_at": "2026-12-26T21:01:49.650567+00:00",
+  "checks": {
+    "container_id_unchanged": true,
+    "container_started_at_unchanged": true,
+    "host_master_pid_unchanged": true,
+    "master_pid_unchanged": true,
+    "master_start_ticks_unchanged": true,
+    "backend_container_id_unchanged": true,
+    "backend_started_at_unchanged": true,
+    "backend_host_pid_unchanged": true,
+    "new_workers_observed": true,
+    "https_requests_continued": true
+  },
+  "https_requests": [
+    {
+      "at": "2026-12-26T21:01:49.139060+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:49.288774+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:49.435436+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:49.603226+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:49.755381+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:49.899197+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:50.042089+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:50.198336+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:50.360253+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:50.523322+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:50.684710+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:50.838796+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:50.983871+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:51.131329+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:51.286035+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:51.431003+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:51.574295+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:51.718075+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:51.859834+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:52.001926+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:52.156827+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:52.315591+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:52.476594+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:52.640586+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:52.786056+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:52.932056+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:53.075334+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:53.231769+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:53.374928+00:00",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T21:01:53.526373+00:00",
+      "status": 200,
+      "verified": true
+    }
+  ]
+}

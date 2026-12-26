@@ -1,0 +1,7 @@
+{
+  "method": "HEAD",
+  "path": "/",
+  "bytes_after_header_terminator": 0,
+  "tls_verified": true,
+  "verified": true
+}

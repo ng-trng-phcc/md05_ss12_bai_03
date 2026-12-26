@@ -1,0 +1,115 @@
+{
+  "responses": [
+    {
+      "method": "HEAD",
+      "path": "/",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/health",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/api/products",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/verification/not-found",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/verification/not-found",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/verification/error",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/verification/error",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/verification/nginx-error",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/verification/nginx-error",
+      "counts": {
+        "X-Frame-Options": 1,
+        "X-Content-Type-Options": 1,
+        "Strict-Transport-Security": 1
+      }
+    }
+  ],
+  "conflicting_duplicate_values": 0,
+  "extra_occurrences": 0,
+  "verified": true
+}

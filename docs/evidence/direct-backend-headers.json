@@ -1,0 +1,152 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "headers": [
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "content-length",
+        "154"
+      ],
+      [
+        "content-type",
+        "text/html; charset=utf-8"
+      ],
+      [
+        "date",
+        "Sat, 26 Dec 2026 21:01:48 GMT"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ],
+      [
+        "x-upstream-app",
+        "rikkei-ss12-bai03-backend"
+      ]
+    ]
+  },
+  {
+    "path": "/health",
+    "status": 200,
+    "headers": [
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "content-length",
+        "62"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "date",
+        "Sat, 26 Dec 2026 21:01:48 GMT"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ],
+      [
+        "x-upstream-app",
+        "rikkei-ss12-bai03-backend"
+      ]
+    ]
+  },
+  {
+    "path": "/api/products",
+    "status": 200,
+    "headers": [
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "content-length",
+        "68"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "date",
+        "Sat, 26 Dec 2026 21:01:48 GMT"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ],
+      [
+        "x-upstream-app",
+        "rikkei-ss12-bai03-backend"
+      ]
+    ]
+  },
+  {
+    "path": "/verification/not-found",
+    "status": 404,
+    "headers": [
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "content-length",
+        "33"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "date",
+        "Sat, 26 Dec 2026 21:01:48 GMT"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ],
+      [
+        "x-upstream-app",
+        "rikkei-ss12-bai03-backend"
+      ]
+    ]
+  },
+  {
+    "path": "/verification/error",
+    "status": 500,
+    "headers": [
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "content-length",
+        "41"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "date",
+        "Sat, 26 Dec 2026 21:01:48 GMT"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ],
+      [
+        "x-upstream-app",
+        "rikkei-ss12-bai03-backend"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "http": 18093,
+  "https": 18493,
+  "bind_test": "successful before startup"
+}
